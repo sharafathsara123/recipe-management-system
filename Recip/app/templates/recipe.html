@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Management System</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #dceefb, #f7f9fc);
+        padding: 40px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.85);
+        padding: 15px 35px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 18px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .nav-left {
+        font-size: 26px;
+        font-weight: 700;
+        color: #1c8c4d;
+        letter-spacing: 1px;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 24px;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        padding: 10px 18px;
+        background: #ffffff;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 500;
+        color: #333;
+        transition: 0.3s;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+        background: #1c8c4d;
+        color: white;
+        box-shadow: 0 5px 15px rgba(28,140,77,0.25);
+        transform: translateY(-2px);
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+        max-width: 1000px;
+        margin: auto;
+        margin-top: 30px;
+        background: rgba(255,255,255,0.7);
+        padding: 35px;
+        border-radius: 20px;
+        backdrop-filter: blur(15px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 40px;
+        font-weight: 700;
+        color: #2d3436;
+    }
+
+    h2 {
+        margin: 30px 0 15px;
+        font-size: 24px;
+        color: #2d3436;
+        border-left: 5px solid #1c8c4d;
+        padding-left: 10px;
+    }
+
+    /* FORM STYLE */
+    form {
+        background: white;
+        padding: 25px;
+        border-radius: 16px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        margin-bottom: 40px;
+        transition: 0.4s;
+    }
+
+    form:hover {
+        transform: scale(1.01);
+        box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+
+    table {
+        width: 100%;
+    }
+
+    table tr td {
+        padding: 14px 10px;
+        font-size: 15px;
+    }
+
+    input, textarea, select {
+        width: 100%;
+        padding: 12px;
+        border-radius: 12px;
+        border: 1.6px solid #cbd5e1;
+        transition: 0.3s;
+        background: #fafafa;
+        font-size: 15px;
+    }
+
+    input:focus, textarea:focus, select:focus {
+        border-color: #1c8c4d;
+        box-shadow: 0 0 8px rgba(28,140,77,0.4);
+        background: white;
+    }
+
+    button {
+        padding: 12px 30px;
+        background: #1c8c4d;
+        border: none;
+        font-size: 17px;
+        border-radius: 12px;
+        color: white;
+        cursor: pointer;
+        margin-top: 12px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #166c3b;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(22,108,59,0.3);
+    }
+
+    /* RECIPE CARDS */
+    .recipe-card {
+        display: flex;
+        background: white;
+        border-radius: 18px;
+        padding: 20px;
+        gap: 20px;
+        border: 1px solid #e0e0e0;
+        box-shadow: 0px 6px 18px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+
+    .recipe-card:hover {
+        transform: scale(1.02);
+        box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .recipe-image {
+        width: 220px;
+        height: 220px;
+        border-radius: 14px;
+        object-fit: cover;
+        border: 1px solid #ccc;
+    }
+
+    .recipe-details li {
+        list-style: none;
+        margin-bottom: 8px;
+        font-size: 15px;
+    }
+
+    .actions {
+        margin-top: 12px;
+    }
+
+    .actions a {
+        text-decoration: none;
+        padding: 7px 14px;
+        border-radius: 10px;
+        font-weight: 600;
+        margin-right: 12px;
+        transition: 0.3s;
+    }
+
+    .edit-link {
+        background: #27ae60;
+        color: white;
+    }
+    .edit-link:hover {
+        background: #1e8449;
+    }
+
+    .delete-link {
+        background: #e74c3c;
+        color: white;
+    }
+    .delete-link:hover {
+        background: #c0392b;
+    }
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="nav-left">Recipe POS</div>
+    <div class="nav-links">
+        <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a>
+        <a href="{% url 'chefs' %}" class="{% if request.resolver_match.url_name == 'chef' %}active{% endif %}">Chefs</a>
+        <a href="{% url 'recipes' %}" class="{% if request.resolver_match.url_name == 'recipe' %}active{% endif %}">Recipes</a>
+        <a href="{% url 'cate' %}" class="{% if request.resolver_match.url_name == 'category' %}active{% endif %}">Categories</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <h1>Recipe Management System</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_table }}
+        <button type="submit">Add Recipe</button>
+    </form>
+
+    <h2>All Recipes</h2>
+
+    {% for i in data %}
+    <div class="recipe-card">
+        <img class="recipe-image" src="{{ i.image.url }}" alt="Recipe">
+
+        <div class="recipe-details">
+            <li><strong>{{ i.title }}</strong></li>
+            <li><strong>Category:</strong> {{ i.category }}</li>
+            <li><strong>Ingredients:</strong> {{ i.ingredients }}</li>
+            <li><strong>Steps:</strong> {{ i.steps }}</li>
+            <li><strong>Preparation Time:</strong> {{ i.prep_time }} mins</li>
+            <li><strong>Cook Time:</strong> {{ i.cook_time }} mins</li>
+            <li><strong>Difficulty:</strong> {{ i.difficulty }}</li>
+            <li><strong>Created:</strong> {{ i.created_on }}</li>
+            <li><a href="{{ i.recipe_file.url }}" target="_blank">📄 View Recipe File</a></li>
+
+            <div class="actions">
+                <a href="{% url 'edit_re' i.id %}" class="edit-link">Edit</a>
+                <a href="{% url 'del_re' i.id %}" class="delete-link">Delete</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta-name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <style>
+        /* ---------- GLOBAL ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #eef6f3, #ffffff);
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        /* ---------- NAVBAR ---------- */
+        .navbar {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .nav-left {
+            font-size: 26px;
+            font-weight: 700;
+            color: #0f9d58;
+            text-shadow: 0 0 10px rgba(15, 157, 88, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 10px 20px;
+            color: #333;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #d8f5e3;
+            color: #0f9d58;
+            box-shadow: 0 0 12px rgba(15, 157, 88, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* ---------- SIDEBAR ---------- */
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            padding: 100px 20px 30px;
+            background: linear-gradient(180deg, #14c87c, #0f9d58);
+            color: white;
+            box-shadow: 3px 0 20px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .menu-item {
+            padding: 14px 15px;
+            margin-bottom: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .menu-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateX(8px);
+            box-shadow: 0 0 15px rgba(255,255,255,0.3);
+        }
+
+        /* ---------- MAIN SECTION ---------- */
+        .main {
+            flex: 1;
+            padding: 120px 40px 40px;
+            margin-left: 240px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #0f9d58;
+            text-shadow: 0 0 10px rgba(15, 157, 88, 0.2);
+            margin-bottom: 25px;
+        }
+
+        /* ---------- CARDS ---------- */
+        .card {
+            background: rgba(255,255,255,0.8);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.08);
+            transition: 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid #e8e8e8;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            font-size: 20px;
+            color: #0f9d58;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin: 6px 0;
+            font-size: 15px;
+            color: #444;
+        }
+
+        /* ---------- GRID LAYOUT ---------- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-gap: 25px;
+        }
+
+        /* ---------- STATS ---------- */
+        .stats-box {
+            display: flex;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .stat {
+            flex: 1;
+            background: linear-gradient(135deg, #ffffff, #eafff4);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid #c8ffdf;
+        }
+
+        .stat:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(20,200,124,0.25);
+        }
+
+        .stat h4 {
+            font-size: 34px;
+            color: #0f9d58;
+            margin-bottom: 8px;
+        }
+
+        .stat p {
+            color: #555;
+            font-size: 14px;
+        }
+        .sidebar a{
+            text-decoration: none;
+            color: white;
+        }
+
+
+        /* ---------- Glow Animation ---------- */
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 10px rgba(20, 200, 124, 0.3); }
+            50% { box-shadow: 0 0 22px rgba(20, 200, 124, 0.5); }
+            100% { box-shadow: 0 0 10px rgba(20, 200, 124, 0.3); }
+        }
+
+        .stat:hover {
+            animation: glowPulse 1.5s infinite;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="nav-left">Recipe POS</div>
+
+        <div class="nav-links">
+            <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a>
+            <a href="{% url 'chefs' %}" class="{% if request.resolver_match.url_name == 'chef' %}active{% endif %}">Chefs</a>
+            <a href="{% url 'recipes' %}" class="{% if request.resolver_match.url_name == 'recipes' %}active{% endif %}">Recipes</a>
+            <a href="{% url 'cate' %}" class="{% if request.resolver_match.url_name == 'cate' %}active{% endif %}">Categories</a>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>Menu</h2>
+        <a href="{% url 'dashboard' %}"><div class="menu-item">Dashboard</div></a>
+        <a href="{% url 'recipes' %}"><div class="menu-item">Recipes</div></a>
+        <a href="{% url 'chefs' %}"><div class="menu-item">Chefs</div></a>
+        <a href="{% url 'cate' %}"><div class="menu-item">Categories</div></a>
+        <a href="#"><div class="menu-item">Reports</div></a>
+        <a href="#"><div class="menu-item">Settings</div></a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <div class="title">Dashboard Overview</div>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Easy Recipes</h3>
+                <ul>{% for r in easy_recipes %}<li>{{ r.title }}</li>{% endfor %}</ul>
+            </div>
+
+            <div class="card">
+                <h3>Desserts</h3>
+                <ul>{% for r in desserts_recipes %}<li>{{ r.title }}</li>{% endfor %}</ul>
+            </div>
+
+            <div class="card">
+                <h3>Prep Time < Cook Time</h3>
+                <ul>{% for r in prep_lt_cook %}<li>{{ r.title }}</li>{% endfor %}</ul>
+            </div>
+
+            <div class="card">
+                <h3>Experienced Chefs (5+ yrs)</h3>
+                <ul>{% for c in experienced_chefs %}<li>{{ c.name }} - {{ c.experience }} yrs</li>{% endfor %}</ul>
+            </div>
+
+            <div class="card">
+                <h3>Recipe Count by Category</h3>
+                <ul>{% for rc in recipes_count_chef %}<li>{{ rc.category__name }} → {{ rc.count }}</li>{% endfor %}</ul>
+            </div>
+
+            <div class="card">
+                <h3>Recipe Count by Chef</h3>
+                <ul>{% for rc in recipes_count_chef %}<li>{{ rc.chef__name }} → {{ rc.count }}</li>{% endfor %}</ul>
+            </div>
+
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-box">
+            <div class="stat">
+                <h4>{{ avg_cook_time.cook_time__avg }}</h4>
+                <p>Average Cook Time</p>
+            </div>
+
+            <div class="stat">
+                <h4>{{ max_prep_time.prep_time__max }}</h4>
+                <p>Maximum Prep Time</p>
+            </div>
+
+            <div class="stat">
+                <h4>{{ total_chef_exp.experience__sum }}</h4>
+                <p>Total Chef Experience</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

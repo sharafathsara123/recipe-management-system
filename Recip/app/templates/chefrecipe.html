@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        margin: 20px;
+        color: #333;
+    }
+
+    h1 {
+        color: #222;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    form {
+        background: #fff;
+        padding: 20px;
+        width: 380px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+    }
+
+    button {
+        padding: 8px 18px;
+        background: #1a73e8;
+        border: none;
+        color: #fff;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background: #0d59c6;
+    }
+
+    h2 {
+        margin-top: 30px;
+        color: #444;
+        text-transform: uppercase;
+    }
+
+    .recipe-box {
+        background: #fff;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        box-shadow: 0 0 8px rgba(0,0,0,0.08);
+    }
+
+    li {
+        list-style: none;
+        margin: 7px 0;
+        font-size: 15px;
+    }
+
+    strong {
+        color: #222;
+    }
+
+    hr {
+        border: 0;
+        border-top: 1px solid #ddd;
+        margin: 15px 0;
+    }
+</style>
+
+<body>
+     <h1>ChefRecipe</h1>
+
+<form action="" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_table }}
+    <button>ADD</button>
+</form>
+
+<h2>ChefRecipe Data</h2>
+
+{% for i in data %}
+<div class="recipe-box">
+    <li><strong>{{ i.id }}. Chef:</strong> {{ i.chef }}</li>
+    <li><strong>Recipe:</strong> {{ i.recipe }}</li>
+    <li><strong>Created Date:</strong> {{ i.created_date }}</li>
+</div>
+{% endfor %}
+
+    
+</body>
+</html>
